@@ -1,0 +1,120 @@
+def capitalize_text(text):
+    """Pārveido pirmo burtu uz lielo, pārējos uz mazajiem.
+    
+    Args:
+        text (str): Teksts apstrādei.
+    Returns:
+        str: Apstrādāts teksts.
+    """
+    if not isinstance(text, str):
+        return ""
+    return text.capitalize()
+
+def truncate(text, max_len=20):
+    """Apgriež tekstu, ja tas pārsniedz max_len, un pievieno '...'.
+    
+    Args:
+        text (str): Teksts.
+        max_len (int): Maksimālais garums.
+    Returns:
+        str: Apgriezts teksts.
+    """
+    if len(text) > max_len:
+        return text[:max_len] + "..."
+    return text
+
+def count_words(text):
+    """Saskaita vārdus tekstā.
+    
+    Args:
+        text (str): Teksts.
+    Returns:
+        int: Vārdu skaits.
+    """
+    return len(text.split())
+
+def clamp(num, low, high):
+    """Ierobežo skaitli norādītajā diapazonā.
+    
+    Args:
+        num: Skaitlis, ko ierobežot.
+        low: Minimālā robeža.
+        high: Maksimālā robeža.
+    Returns:
+        int vai float: Ierobežotā vērtība.
+    """
+    return max(low, min(num, high))
+
+def is_prime(num):
+    """Pārbauda, vai skaitlis ir pirmskaitlis.
+    
+    Args:
+        num (int): Skaitlis pārbaudei.
+    Returns:
+        bool: True, ja ir pirmskaitlis.
+    """
+    if num < 2: return False
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+
+def factorial(n):
+    """Aprēķina skaitļa faktoriālu (n!).
+    
+    Args:
+        n (int): Skaitlis >= 0.
+    Raises:
+        ValueError: Ja n ir negatīvs.
+    """
+    if n < 0:
+        raise ValueError("Faktoriāls nav definēts negatīviem skaitļiem.")
+    res = 1
+    for i in range(1, n + 1):
+        res *= i
+    return res
+
+def total(numbers):
+    """Aprēķina saraksta summu, izmantojot ciklu.
+    
+    Args:
+        numbers (list): Skaitļu saraksts.
+    Returns:
+        float/int: Summa.
+    """
+    s = 0
+    for n in numbers:
+        s += n
+    return s
+
+def average(numbers):
+    """Aprēķina vidējo vērtību.
+    
+    Args:
+        numbers (list): Skaitļu saraksts.
+    Returns:
+        float: Vidējā vērtība vai 0, ja saraksts tukšs.
+    """
+    if not numbers:
+        return 0
+    return total(numbers) / len(numbers)
+
+# --- Demonstrācijas bloks ---
+if __name__ == "__main__":
+    print("--- Virkņu funkcijas ---")
+    print(f"Capitalize: {capitalize_text('hello world')}")
+    print(f"Truncate: {truncate('Šis ir ļoti garš teikums', 10)}")
+    print(f"Words: {count_words('Python ir jaudīga valoda')}")
+    
+    print("\n--- Skaitļu funkcijas ---")
+    print(f"Clamp (15 starp 0-10): {clamp(15, 0, 10)}")
+    print(f"Is Prime (7): {is_prime(7)}")
+    try:
+        print(f"Factorial (5): {factorial(5)}")
+    except ValueError as e:
+        print(e)
+        
+    print("\n--- Sarakstu funkcijas ---")
+    test_list = [1, 2, 3, 4, 5]
+    print(f"Total: {total(test_list)}")
+    print(f"Average: {average(test_list)}")

@@ -1,0 +1,95 @@
+def is_email(text):
+    """Pārbauda, vai teksts ir e-pasts (satur @ un .).
+    
+    Args:
+        text (str): Pārbaudāmais teksts.
+    Returns:
+        bool: True, ja satur abus simbolus un @ nav pašā sākumā vai beigās.
+    """
+    if not isinstance(text, str):
+        return False
+    return "@" in text and "." in text and text.find("@") > 0 and not text.endswith("@")
+
+def is_phone_number(text):
+    """Pārbauda, vai numurs atbilst LV formātam: +371 XXXXXXXX.
+    
+    Args:
+        text (str): Telefona numurs kā virkne.
+    Returns:
+        bool: True, ja formāts ir korekts.
+    """
+    # Sadalām, lai pārbaudītu kodu un pašu numuru
+    parts = text.split()
+    if len(parts) == 2 and parts[0] == "+371" and len(parts[1]) == 8 and parts[1].isdigit():
+        return True
+    return False
+
+def is_valid_age(age):
+    """Pārbauda, vai vecums ir loģisks (0-150) un ir vesels skaitlis.
+    
+    Args:
+        age: Vecums (var būt int vai str).
+    Returns:
+        bool: True, ja ir diapazonā.
+    """
+    try:
+        val = int(age)
+        return 0 <= val <= 150
+    except (ValueError, TypeError):
+        return False
+
+def is_strong_password(text):
+    """Pārbauda, vai parole ir stipra (8+ simboli, satur burtus un ciparus).
+    
+    Args:
+        text (str): Parole.
+    Returns:
+        bool: True, ja atbilst kritērijiem.
+    """
+    if len(text) < 8:
+        return False
+    
+    has_digit = any(char.isdigit() for char in text)
+    has_alpha = any(char.isalpha() for char in text)
+    
+    return has_digit and has_alpha
+
+def is_valid_date(text):
+    """Pārbauda YYYY-MM-DD formātu (pamata pārbaude).
+    
+    Args:
+        text (str): Datums.
+    Returns:
+        bool: True, ja atbilst formātam.
+    """
+    parts = text.split("-")
+    if len(parts) != 3:
+        return False
+    
+    y, m, d = parts
+    if len(y) == 4 and len(m) == 2 and len(d) == 2:
+        if y.isdigit() and m.isdigit() and d.isdigit():
+            # Papildus loģika mēnešu/dienu robežām
+            return 1 <= int(m) <= 12 and 1 <= int(d) <= 31
+    return False
+
+if __name__ == "__main__":
+    print(f"is_email('persona@gmail.com') -> {is_email('persona@gmail.com')}")   # True
+    print(f"is_email('persona@') -> {is_email('persona@')}")         # False
+    print(f"is_email('persona.lv') -> {is_email('persona.lv')}")         # False
+
+    print(f"\nis_phone_number('+371 21234567') -> {is_phone_number('+371 21234567')}") # True
+    print(f"is_phone_number('21234567') -> {is_phone_number('21234567')}")             # False
+    print(f"is_phone_number('+371 123') -> {is_phone_number('+371 123')}")             # False
+
+    print(f"\nis_valid_age(44) -> {is_valid_age(44)}")       # True
+    print(f"is_valid_age(-4) -> {is_valid_age(-4)}")       # False
+    print(f"is_valid_age(16377) -> {is_valid_age(16377)}")     # False
+
+    print(f"\nis_strong_password('Parole123') -> {is_strong_password('Parole123')}") # True
+    print(f"is_strong_password('tikai_burti') -> {is_strong_password('tikai_burti')}") # False
+    print(f"is_strong_password('123') -> {is_strong_password('123')}")               # False
+
+    print(f"\nis_valid_date('2024-05-20') -> {is_valid_date('2024-05-20')}") # True
+    print(f"is_valid_date('20-05-2024') -> {is_valid_date('20-05-2024')}") # False
+    print(f"is_valid_date('not-a-date') -> {is_valid_date('not-a-date')}") # False
